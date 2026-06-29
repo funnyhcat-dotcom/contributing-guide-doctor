@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { auditContributingGuide, formatReport } from '../src/index.js';
+import fs from 'node:fs';
+const good=fs.readFileSync('examples/good.md','utf8');
+test('passes complete strict guide',()=>{const r=auditContributingGuide(good,{profile:'strict',failOnWarning:true}); assert.equal(r.ok,true); assert.equal(r.grade,'A')});
+test('fails missing setup and test command',()=>{const r=auditContributingGuide('# Contributing\n\nOpen a PR.'); assert.equal(r.ok,false); assert.match(r.errors.join('\n'),/setup/); assert.match(r.errors.join('\n'),/test command/) });
+test('warns placeholder and missing security',()=>{const r=auditContributingGuide('# Contributing\n\nSetup: npm install\n\nRun npm test\n\nOpen a pull request. TODO'); assert.match(r.warnings.join('\n'),/security/); assert.match(r.warnings.join('\n'),/placeholder/) });
+test('warns node setup without version',()=>{const r=auditContributingGuide('# Contributing\n\nSetup npm install. Run npm test. Open a pull request. Security reports private. Style with eslint. Issues welcome.'); assert.match(r.warnings.join('\n'),/Node version/) });
+test('formats reports',()=>{const r=auditContributingGuide(good); assert.doesNotThrow(()=>JSON.parse(formatReport(r,'json'))); assert.match(formatReport(r,'markdown'),/Contributing Guide Doctor Report/) });

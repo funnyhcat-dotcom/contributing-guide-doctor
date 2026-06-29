@@ -1,0 +1,16 @@
+{
+  "name": "contributing-guide-doctor",
+  "version": "0.1.0",
+  "description": "Audit CONTRIBUTING guides for setup steps, test commands, PR workflow, coding standards, security reporting, and contributor-friendly project instructions.",
+  "type": "module",
+  "bin": { "contributing-guide-doctor": "./bin/contributing-guide-doctor.js" },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --test && node bin/contributing-guide-doctor.js examples/good.md --profile strict --fail-on-warning && sh -c 'node bin/contributing-guide-doctor.js examples/bad.md --fail-on-error >/tmp/contributing-bad.txt; test $? -eq 1'"
+  },
+  "keywords": ["contributing", "open-source", "github", "maintainers", "pull-request", "developer-experience", "cli"],
+  "author": "funnyhcat-dotcom",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "files": ["bin", "src", "examples", "docs", "README.md", "LICENSE"]
+}
